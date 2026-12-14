@@ -1,0 +1,26 @@
+variable,description,unit,data_type,possible_values,example
+mound_id,"Termite mound code: number + vegetation code (CA = open field, MA = riparian forest)",-,Character,"1CA ... 5CA, 1MA ... 5MA",1CA
+date,Date the mound was measured in the field,dd/mm/yyyy,Date,July 2026,13/07/2026
+sampling_day,Day of the month the mound was measured,day,Integer,1-31,13
+vegetation_type,Cerrado vegetation type where the mound was sampled,-,Character,Open_field / Riparian_forest,Open_field
+mound_height_cm,Maximum height of the mound,cm,Numeric,> 0,58
+maj_diameter_cm,Major (largest) diameter of the mound,cm,Numeric,> 0,101
+min_diameter_cm,Minor (smallest) diameter of the mound,cm,Numeric,> 0,77
+canopy_cover,"Canopy cover at the mound, from the proportion of black pixels in a thresholded photograph",%,Numeric,0-100,0
+understory_cover,"Understory cover at the mound, mean proportion of black pixels in four thresholded photographs",%,Numeric,0-100,0
+mound_volume_L,Mound volume estimated as a semi-ellipsoid: (2/3) * pi * height * (major diameter / 2) * (minor diameter / 2) / 1000,L,Numeric,> 0,236.18
+file,Sensor data file used for the thermal metrics,-,Character,file name,cut_0713_P1_1CA_T1.csv
+point,Sampling point (one sensor deployment),-,Character,"P1, P3, P6 ... P13",P1
+environment_type,Broad environment category,-,Character,Open / Forest,Open
+full_id,Sampling point and mound code combined,-,Character,e.g. P1_1CA,P1_1CA
+sensor_date,Day of sensor data used for the thermal metrics (first full day of the series),yyyy-mm-dd,Date,-,2026-07-13
+peak_time_T1,Time of the daytime (08:00-18:00) peak of the external temperature (sensor T1),"UTC timestamp, local clock time",Date-time,-,2026-07-13T12:46:37Z
+max_temp_T1,Peak external temperature (sensor T1),°C,Numeric,-,41.2
+peak_time_T2,"Time of the peak temperature inside the mound (sensor T2), searched up to 10 h after the T1 peak","UTC timestamp, local clock time",Date-time,-,2026-07-13T17:09:40Z
+max_temp_T2,Peak temperature inside the mound (sensor T2),°C,Numeric,-,23.5
+amp_T1,Daily thermal amplitude outside the mound (max - min of T1),°C,Numeric,>= 0,26.4
+amp_T2,Daily thermal amplitude inside the mound (max - min of T2),°C,Numeric,>= 0,3.5
+lag_minutes,Time between the external (T1) and internal (T2) temperature peaks,minutes,Numeric,>= 0,263.05
+damping_ratio,Thermal damping ratio amp_T2 / amp_T1 (internal / external amplitude); lower values = better insulation,dimensionless,Numeric,0-1,0.1326
+abs_delta_T_peak,Absolute difference between the external and internal peak temperatures |max_temp_T1 - max_temp_T2|,°C,Numeric,>= 0,17.7
+abs_delta_T_mean,"Daily mean of the absolute difference between external and internal temperature, mean(|T1 - T2|)",°C,Numeric,>= 0,7.08

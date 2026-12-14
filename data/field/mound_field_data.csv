@@ -1,0 +1,11 @@
+mound_id,date,sampling_day,vegetation_type,mound_height_cm,maj_diameter_cm,min_diameter_cm,canopy_cover,understory_cover
+1CA,13/07/2026,13,Open_field,58,101,77,0,0
+2CA,13/07/2026,13,Open_field,76,170,131,26,40
+1MA,14/07/2026,14,Riparian_forest,64,99,88,83,25
+2MA,15/07/2026,15,Riparian_forest,106,198,180,70,15
+3MA,15/07/2026,15,Riparian_forest,44,132,123,38,2
+3CA,16/07/2026,16,Open_field,51,118,82,0,2
+4CA,17/07/2026,17,Open_field,64,73,64,0,4
+5CA,17/07/2026,17,Open_field,53,132,88,45,53
+4MA,21/07/2026,21,Riparian_forest,58,85,79,95,61
+5MA,21/07/2026,21,Riparian_forest,60,100,81,80,33
