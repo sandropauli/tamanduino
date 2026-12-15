@@ -8,10 +8,6 @@ Data and analysis scripts for the article above, developed during the *Curso de 
 **Authors:** Sandro Pauli, Kathleen Sena, Kathleen Mahra, Matheus Siebra, Arleu B. Viana-Jr, Caio Mattos, André M. Chagas, Sofia C. Schirmer
 **Year:** 2026
 
-> This repository is the English version of
-> [Programa-de-Formacao-2026-Projeto-Termorregulacao-em-Cupinzeiros](https://github.com/sandropauli/Programa-de-Formacao-2026-Projeto-Termorregulacao-em-Cupinzeiros).
-> See [Changes from the original repository](#changes-from-the-original-repository) below.
-
 ---
 
 ## Description
