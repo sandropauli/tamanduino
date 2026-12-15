@@ -160,7 +160,7 @@ tamanduino/
 └── README.md
 ```
 
-File names give the month and day, the sampling point, the mound and the logger, e.g. `0713_P1_1CA_T1.CSV` = 13 July, point P1, mound 1CA, logger T1. In mound codes, **CA** stands for *campo aberto* (open cerrado) and **MA** for *mata* (gallery forest). In the data files, the vegetation types are coded as `Open_field` (open cerrado in the article) and `Riparian_forest` (gallery forest in the article).
+File names give the month and day, the sampling point, the mound and the logger, e.g. `0713_P1_1CA_T1.CSV` = 13 July, point P1, mound 1CA, logger T1. In mound codes, **CA** stands for *campo aberto* (open cerrado) and **MA** for *mata* (gallery forest). In the data files, the vegetation types are coded as `Open_cerrado` and `Gallery_forest`.
 
 ## How to reproduce
 
@@ -197,7 +197,7 @@ T1 is the external sensor and T2 is the sensor inside the mound. Thermal amplitu
 
 ## Changes from the original repository
 
-- Everything was translated into English: README, metadata, script comments, variable and column names, factor levels and figure labels. The raw sensor files were kept untouched.
+- Everything was translated into English: README, metadata, script comments, variable and column names, factor levels (`Open_cerrado`, `Gallery_forest`, as in the article) and figure labels. The raw sensor files were kept untouched.
 - Four processed files (`cut_0717_P10_4CA_T2.csv`, `cut_0717_P11_5CA_T1.csv`, `cut_0718_P6_1MA_T2.csv` and `cut_0718_P7_2MA_T1.csv`) were empty in the original repository. They were rebuilt from the raw data with script 01. Script 01 reproduces the other processed files exactly, and script 04 reproduces the original thermal metrics of all 10 mounds exactly.
 - The sampling dates of mounds 2CA and 5MA were corrected from 2027 to 2026.
 - The README equations for ΔT, the damping ratio and mound volume, which were missing, were added.

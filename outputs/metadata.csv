@@ -2,7 +2,7 @@ variable,description,unit,data_type,possible_values,example
 mound_id,"Termite mound code: number + vegetation code (CA = open field, MA = riparian forest)",-,Character,"1CA ... 5CA, 1MA ... 5MA",1CA
 date,Date the mound was measured in the field,dd/mm/yyyy,Date,July 2026,13/07/2026
 sampling_day,Day of the month the mound was measured,day,Integer,1-31,13
-vegetation_type,Cerrado vegetation type where the mound was sampled,-,Character,Open_field / Riparian_forest,Open_field
+vegetation_type,Cerrado vegetation type where the mound was sampled,-,Character,Open_cerrado / Gallery_forest,Open_cerrado
 mound_height_cm,Maximum height of the mound,cm,Numeric,> 0,58
 maj_diameter_cm,Major (largest) diameter of the mound,cm,Numeric,> 0,101
 min_diameter_cm,Minor (smallest) diameter of the mound,cm,Numeric,> 0,77

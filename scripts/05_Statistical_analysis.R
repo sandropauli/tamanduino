@@ -31,7 +31,7 @@
 # understory_cover: understory cover (%).
 # mound_volume_L:   termite mound volume (litres).
 #
-# vegetation_type distinguishes Open_field from Riparian_forest, and
+# vegetation_type distinguishes Open_cerrado from Gallery_forest, and
 # mound_id labels each mound in the plots.
 #
 # Input:  outputs/final_data.csv (from script 04)
@@ -55,9 +55,9 @@ data_final <- read_csv("outputs/final_data.csv", show_col_types = FALSE)
 dir.create("figures", showWarnings = FALSE)
 
 # Global aesthetic settings
-env_colors   <- c("Open_field" = "#d95f02", "Riparian_forest" = "#2ca02c")
-env_labels <- c("Open_field" = "Open field", "Riparian_forest" = "Riparian forest")
-env_shapes  <- c("Open_field" = 16, "Riparian_forest" = 17)
+env_colors   <- c("Open_cerrado" = "#d95f02", "Gallery_forest" = "#2ca02c")
+env_labels <- c("Open_cerrado" = "Open cerrado", "Gallery_forest" = "Gallery forest")
+env_shapes  <- c("Open_cerrado" = 16, "Gallery_forest" = 17)
 
 
 # ==============================================================================
