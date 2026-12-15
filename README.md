@@ -195,20 +195,6 @@ R packages used: `tidyverse` (`dplyr`, `readr`, `stringr`, `lubridate`, `ggplot2
 
 T1 is the external sensor and T2 is the sensor inside the mound. Thermal amplitude attenuation is not stored as a column; it is `amp_T1 - amp_T2`. The full description, units and examples of every variable are in `outputs/metadata.csv`. The final table does not contain the raw or processed sensor readings, only the metrics calculated from them.
 
-## Changes from the original repository
-
-- Everything was translated into English: README, metadata, script comments, variable and column names, factor levels (`Open_cerrado`, `Gallery_forest`, as in the article) and figure labels. The raw sensor files were kept untouched.
-- Four processed files (`cut_0717_P10_4CA_T2.csv`, `cut_0717_P11_5CA_T1.csv`, `cut_0718_P6_1MA_T2.csv` and `cut_0718_P7_2MA_T1.csv`) were empty in the original repository. They were rebuilt from the raw data with script 01. Script 01 reproduces the other processed files exactly, and script 04 reproduces the original thermal metrics of all 10 mounds exactly.
-- The sampling dates of mounds 2CA and 5MA were corrected from 2027 to 2026.
-- The README equations for ΔT, the damping ratio and mound volume, which were missing, were added.
-- The description of the sensors was corrected: T1 is the external sensor and T2 is the sensor inside the mound (the original variable table had them swapped). This follows from the data: T2 has the smaller amplitude, ~95% humidity and peaks hours after T1.
-- `mound_volume_L` is documented in litres, matching the values in the table and the figure axes. Script 04 now divides by 1000.
-- The metadata example for the damping ratio was corrected (0.1326, not 1.326), and canopy and understory cover are described as measured from photographs.
-- Scripts now use paths relative to the repository root and run end to end. Script 04 loads its own packages and data. Script 02's call `canopy_cover()(...)` was fixed.
-- Field measurements of each mound were placed in `data/field/mound_field_data.csv` so script 04 can rebuild the final dataset.
-- The article number of Ndlovu et al. (2021) was corrected to 103068.
-- The README was rewritten to match the manuscript (title, authors, sites, sensors, methods, the five thermal metrics, statistics and results).
-- Figures were regenerated with English labels. The statistical results are identical to the original ones.
 
 ## Citation
 
