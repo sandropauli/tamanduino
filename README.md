@@ -157,6 +157,9 @@ tamanduino/
 │   ├── 03_Microclimate_analysis.R
 │   ├── 04_Thermal_metrics_and_mound_volume.R
 │   └── 05_Statistical_analysis.R
+├── LICENSE              MIT licence (code)
+├── LICENSE-DATA         CC BY 4.0 licence (data, figures, documentation)
+├── LICENSE-HARDWARE     CERN-OHL-P v2 licence (hardware design)
 └── README.md
 ```
 
@@ -195,6 +198,16 @@ R packages used: `tidyverse` (`dplyr`, `readr`, `stringr`, `lubridate`, `ggplot2
 
 T1 is the external sensor and T2 is the sensor inside the mound. Thermal amplitude attenuation is not stored as a column; it is `amp_T1 - amp_T2`. The full description, units and examples of every variable are in `outputs/metadata.csv`. The final table does not contain the raw or processed sensor readings, only the metrics calculated from them.
 
+
+## License
+
+This repository uses three licences:
+
+| Content | Licence | File |
+| --- | --- | --- |
+| Code: R scripts in `scripts/` and the Arduino firmware | [MIT](https://opensource.org/licenses/MIT) | [`LICENSE`](LICENSE) |
+| Data, figures and documentation: `data/`, `outputs/`, `figures/` and this README | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`LICENSE-DATA`](LICENSE-DATA) |
+| Hardware design of the Tamanduino data logger | [CERN-OHL-P v2](https://ohwr.org/cern_ohl_p_v2.txt) | [`LICENSE-HARDWARE`](LICENSE-HARDWARE) |
 
 ## Citation
 
