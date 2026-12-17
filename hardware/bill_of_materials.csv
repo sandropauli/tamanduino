@@ -1,0 +1,12 @@
+component,description_model,quantity,cost_min_usd,cost_max_usd
+Microcontroller platform,"Arduino Uno R3 (Microchip ATmega328P, 16 MHz)",1,20.00,27.60
+Temperature sensor,"DHT11 digital capacitive sensor (ASAIR, 3.3-5.5 V; 5-95% RH; -20-60 °C; ±5% RH / ±2 °C)",2,3.40,9.60
+Pull-up resistor,"10 kΩ resistor, one per DHT11 sensor (between VCC and DATA)",2,0.50,0.50
+Real-time clock (RTC),"DS3231 I2C module (Analog Devices / Maxim Integrated DS3231SN + AT24C32 EEPROM, ZS-042 board)",1,2.10,3.50
+Data storage module,"MicroSD card SPI adapter module (model HW-125, 74LVC125A level shifter, AMS1117-3.3 regulator)",1,2.50,3.50
+Storage media,"MicroSD card (8 GB, MasterDrive)",1,5.00,12.00
+Power supply,"Portable power bank (model BTE-03E ""Espada"", 5,000 mAh, 5 V / 2.1 A, 3 USB ports)",1,7.90,11.40
+Prototyping shield,Perforated copper prototype board (10 x 10 cm),1,1.10,2.30
+Cabling,"Jumper wires, sensor cables and heat-shrink tubing",1 kit,5.00,7.90
+Enclosures and shields,"Plastic container, rigid PVC tube, radiation shields",1 kit,8.50,11.10
+Total estimated cost per unit,,,56.00,89.40

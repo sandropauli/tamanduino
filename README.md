@@ -34,7 +34,7 @@ Two autonomous data loggers (Tamanduino 1 and Tamanduino 2) were built on the op
 - one microSD card module for data storage;
 - a 5,000 mAh power bank.
 
-The internal sensor was inserted through a rigid PVC tube about 15 cm deep into the mound wall. The external sensor was mounted on a vertical rod 32 cm above the ground, inside a ventilated radiation shield. The control unit was kept in a plastic container placed inside a cardboard radiation shield. The components and costs of one logger (USD 55.50 to 88.90) are listed in Table S1 of the article.
+The internal sensor was inserted through a rigid PVC tube about 15 cm deep into the mound wall. The external sensor was mounted on a vertical rod 32 cm above the ground, inside a ventilated radiation shield. The control unit was kept in a plastic container placed inside a cardboard radiation shield. The components and costs of one logger (USD 56.00 to 89.40, including the two 10 kΩ pull-up resistors) are listed in `hardware/bill_of_materials.csv` and in Table S1 of the article.
 
 The loggers were cross-validated against a certified reference weather station (Kestrel 5000 Environmental Meter). For air temperature, Tamanduino 1 had an RMSE of 1.04 °C and a bias of −0.01 °C (56 paired observations), and Tamanduino 2 had an RMSE of 0.30 °C and a bias of −0.04 °C (30 paired observations). These deviations are within the nominal error of the DHT11 (±2 °C). Humidity data were not used in the analyses, because the humidity readings of the custom-built sensors did not correlate with those of the reference station.
 
@@ -157,6 +157,12 @@ tamanduino/
 │   ├── 03_Microclimate_analysis.R
 │   ├── 04_Thermal_metrics_and_mound_volume.R
 │   └── 05_Statistical_analysis.R
+├── hardware/
+│   ├── tamanduino/
+│   │   └── tamanduino.ino               Arduino firmware of the data logger
+│   ├── tamanduino.fzz                   Fritzing project of the wiring diagram
+│   ├── tamanduino_wiring_diagram.png    Wiring diagram
+│   └── bill_of_materials.csv            Components and costs of one logger
 ├── LICENSE              MIT licence (code)
 ├── LICENSE-DATA         CC BY 4.0 licence (data, figures, documentation)
 ├── LICENSE-HARDWARE     CERN-OHL-P v2 licence (hardware design)
@@ -198,6 +204,32 @@ R packages used: `tidyverse` (`dplyr`, `readr`, `stringr`, `lubridate`, `ggplot2
 
 T1 is the external sensor and T2 is the sensor inside the mound. Thermal amplitude attenuation is not stored as a column; it is `amp_T1 - amp_T2`. The full description, units and examples of every variable are in `outputs/metadata.csv`. The final table does not contain the raw or processed sensor readings, only the metrics calculated from them.
 
+
+## Hardware
+
+The `hardware/` folder contains everything needed to build a Tamanduino data logger:
+
+- `tamanduino/tamanduino.ino`: Arduino firmware. Every 5 seconds it reads the sensors and appends one line to a CSV file on the microSD card. A new file, named `MMDDHHMM.csv` from the real-time clock, is created at each power-up.
+- `tamanduino_wiring_diagram.png` and `tamanduino.fzz`: wiring diagram and its Fritzing project.
+- `bill_of_materials.csv`: components, quantities and estimated costs of one logger.
+
+Pin connections:
+
+| Component | Arduino Uno pins |
+| --- | --- |
+| DHT11 S1, external sensor (T1, H1) | DATA → D2 (10 kΩ pull-up to 5 V) |
+| DHT11 S2, sensor inside the mound (T2, H2) | DATA → D3 (10 kΩ pull-up to 5 V) |
+| DS3231 real-time clock (ZS-042, I2C) | SDA → A4, SCL → A5 |
+| microSD card module (SPI) | CS → D10, MOSI → D11, MISO → D12, SCK → D13 |
+| Power bank | USB port |
+
+All modules are powered from the Arduino 5 V and GND pins. The firmware also reads a DHT22 sensor (D7) and a soil moisture sensor (A0), which were connected to the loggers in the field but not used in the article (columns `T3(C)`, `H3(%)`, `Soil_raw` and `Soil(%)`).
+
+To upload the firmware:
+
+1. Install the Arduino IDE and the libraries *DHT sensor library* and *RTClib* (both by Adafruit) from the Library Manager.
+2. Open `hardware/tamanduino/tamanduino.ino`.
+3. Set the clock: uncomment the `rtc.adjust(...)` line, upload the sketch once, then comment the line again and upload the sketch a second time. If the line stays active, the clock is reset to the compile time at every power-up.
 
 ## License
 
